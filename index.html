@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QuizMaster - Learning Made Fun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+/* ===== CSS Variables ===== */
+:root {
+    --primary-color: #9b59b6;
+    --primary-light: #e8d4f0;
+    --primary-dark: #7d3c98;
+    --secondary-color: #3498db;
+    --success-color: #2ecc71;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --dark-color: #2c3e50;
+    --light-color: #ecf0f1;
+    --white: #ffffff;
+    --gray-100: #f8f9fa;
+    --gray-200: #e9ecef;
+    --gray-300: #dee2e6;
+    --gray-400: #ced4da;
+    --gray-500: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-700: #495057;
+    --gray-800: #343a40;
+    --gray-900: #212529;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+    --shadow: 0 4px 6px rgba(0,0,0,.1);
+    --shadow-md: 0 6px 12px rgba(0,0,0,.15);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,.2);
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 50%;
+    --transition: all 0.3s ease;
+    --transition-fast: all 0.15s ease;
+}
+.dark-mode {
+    --primary-light: #4a2660;
+    --dark-color: #ecf0f1;
+    --light-color: #1a1a2e;
+    --white: #16213e;
+    --gray-100: #1a1a2e;
+    --gray-200: #252545;
+    --gray-300: #2d2d4a;
+    --gray-800: #e9ecef;
+    --gray-900: #f8f9fa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-tap-highlight-color:transparent}
+body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(180deg,#f2ecff 0%,#eef7ff 45%,#fff 100%);color:var(--gray-800);line-height:1.6;min-height:100vh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0)}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input[type="checkbox"],input[type="radio"]{touch-action:manipulation}
+.app-container{width:min(100vw,430px);max-width:430px;margin:0 auto;min-height:100vh;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(245,242,255,.95));box-shadow:0 25px 60px rgba(37,37,73,.12);border-radius:32px;overflow:hidden}
+@media(min-width:431px){body{display:flex;justify-content:center;align-items:flex-start;padding:20px}.app-container{border-radius:32px;overflow:hidden;min-height:calc(100vh - 40px);max-height:900px}}
+.screen{display:none;min-height:100vh;flex-direction:column;background:transparent}
+.screen.active{display:flex}
+#splash-screen{background:var(--white);justify-content:center;align-items:center;padding:40px 24px;text-align:center}
+.splash-content{max-width:320px}
+.app-logo{width:80px;height:80px;background:var(--dark-color);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;margin:0 auto 32px}
+.app-logo i{font-size:36px;color:var(--white)}
+.splash-content h1{font-size:1.75rem;font-weight:700;color:var(--gray-900);margin-bottom:12px;line-height:1.3}
+.splash-content p{font-size:.95rem;color:var(--gray-600);margin-bottom:24px}
+.splash-image{position:relative;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:32px}
+.splash-image img{width:100%;height:180px;object-fit:cover}
+.image-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(155,89,182,.9));padding:40px 16px 16px}
+.image-overlay span{color:var(--white);font-weight:600;font-size:1.1rem}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary-color);color:var(--white);border:none;padding:14px 32px;border-radius:var(--radius-lg);font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);width:100%}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{background:var(--gray-400);cursor:not-allowed;transform:none}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gray-200);color:var(--gray-700);border:none;padding:14px 32px;border-radius:var(--radius-lg);font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.btn-secondary:hover{background:var(--gray-300)}
+.btn-link{background:none;border:none;color:var(--primary-color);font-size:.9rem;font-weight:600;cursor:pointer;padding:8px;transition:var(--transition-fast)}
+.btn-link:hover{color:var(--primary-dark)}
+.btn-mission{background:var(--primary-color);color:var(--white);border:none;padding:12px 24px;border-radius:var(--radius);font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition);width:100%;margin-top:12px}
+.btn-mission:hover{background:var(--primary-dark)}
+.btn-quiz{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--primary-color);color:var(--white);border:none;padding:16px;border-radius:var(--radius);font-size:1.1rem;font-weight:600;cursor:pointer;transition:var(--transition);width:100%;margin-top:16px}
+.btn-quiz:hover{background:var(--primary-dark);transform:scale(1.02)}
+.icon-btn{width:44px;height:44px;border-radius:var(--radius-full);border:none;background:var(--gray-100);color:var(--gray-700);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition-fast);position:relative}
+.icon-btn:hover{background:var(--gray-200)}
+.notification-badge{position:absolute;top:-2px;right:-2px;width:18px;height:18px;background:var(--danger-color);color:var(--white);font-size:.7rem;font-weight:600;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center}
+.avatar-btn{width:44px;height:44px;border-radius:var(--radius-full);border:2px solid var(--primary-light);background:var(--white);padding:2px;cursor:pointer;transition:var(--transition-fast);overflow:hidden}
+.avatar-btn img{width:100%;height:100%;border-radius:var(--radius-full)}
+.avatar-btn:hover{border-color:var(--primary-color);transform:scale(1.05)}
+.back-btn{width:40px;height:40px;border-radius:var(--radius);border:none;background:transparent;color:var(--gray-700);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition-fast);font-size:1.1rem}
+.back-btn:hover{background:var(--gray-100)}
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:transparent;position:sticky;top:0;z-index:100}
+.logo-small{width:40px;height:40px;background:var(--dark-color);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center}
+.logo-small i{font-size:20px;color:var(--white)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--white)}
+.quiz-header h1{font-size:1.1rem;font-weight:600}
+.page-header{display:flex;align-items:center;padding:16px 20px;background:var(--white);gap:16px;flex-wrap:wrap}
+.page-header h1{font-size:1.25rem;font-weight:600;flex:1}
+.header-tabs{display:flex;gap:8px;width:100%;margin-top:8px}
+.tab-btn{flex:1;padding:10px;border:none;background:var(--gray-100);color:var(--gray-600);border-radius:var(--radius);font-size:.9rem;font-weight:500;cursor:pointer;transition:var(--transition-fast)}
+.tab-btn.active{background:var(--primary-color);color:var(--white)}
+.profile-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--white)}
+.profile-header h1{font-size:1.25rem;font-weight:600}
+.achievement-count{background:var(--primary-light);color:var(--primary-dark);padding:6px 12px;border-radius:var(--radius);font-size:.85rem;font-weight:600}
+.home-content{flex:1;overflow-y:auto;padding:0 20px 100px}
+.dashboard-card{background:linear-gradient(180deg,rgba(155,89,182,.12),rgba(255,255,255,.95));border:1px solid rgba(155,89,182,.14);border-radius:28px;padding:22px;margin-bottom:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),var(--shadow-sm)}
+.profile-summary{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.profile-avatar-large{width:72px;height:72px;border-radius:var(--radius-full);overflow:hidden;border:4px solid rgba(155,89,182,.15);position:relative;flex-shrink:0}
+.profile-avatar-large img{width:100%;height:100%;object-fit:cover}
+.profile-details{flex:1}
+.profile-label{display:inline-block;margin-bottom:6px;color:var(--gray-500);text-transform:uppercase;font-size:.8rem;letter-spacing:.08em;font-weight:600}
+.profile-summary h2{font-size:1.4rem;margin-bottom:6px;color:var(--gray-900)}
+.profile-summary p{color:var(--gray-600);font-size:.95rem}
+.dashboard-counters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.dashboard-pill{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--white);border-radius:18px;border:1px solid rgba(155,89,182,.14);font-weight:600;color:var(--gray-700)}
+.dashboard-pill i{color:var(--primary-color)}
+.progress-card{background:rgba(255,255,255,.88);border-radius:20px;padding:16px;border:1px solid rgba(221,160,221,.2)}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--gray-600);font-size:.95rem;font-weight:600}
+.progress-header span:last-child{color:var(--primary-color)}
+.missions-section{margin-bottom:32px}
+.missions-section h2,.subjects-section h2{font-size:1.25rem;font-weight:600;margin-bottom:16px;color:var(--gray-900)}
+.mission-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:16px;margin-bottom:16px;transition:var(--transition)}
+.mission-card:hover{box-shadow:var(--shadow);border-color:var(--primary-light)}
+.mission-icon{width:48px;height:48px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.mission-icon.science{background:var(--primary-light);color:var(--primary-color)}
+.mission-icon.math{background:#fef3e2;color:var(--warning-color)}
+.mission-icon i{font-size:24px}
+.mission-info h3{font-size:1.1rem;font-weight:600;color:var(--gray-900);margin-bottom:4px}
+.mission-category{font-size:.85rem;color:var(--gray-500)}
+.mission-meta{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}
+.coins{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--gray-600)}
+.coins i{color:var(--warning-color)}
+.progress-text{font-size:.85rem;color:var(--primary-color);font-weight:500}
+.progress-bar{height:8px;background:var(--gray-200);border-radius:var(--radius);overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary-color),var(--primary-dark));border-radius:var(--radius);transition:width .5s ease}
+.subjects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.subject-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:20px 16px;text-align:center;cursor:pointer;transition:var(--transition)}
+.subject-card:hover{border-color:var(--primary-color);box-shadow:var(--shadow);transform:translateY(-4px)}
+.subject-icon{width:56px;height:56px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.subject-icon.math{background:var(--primary-light);color:var(--primary-color)}
+.subject-icon.science{background:#e8f6f3;color:var(--success-color)}
+.subject-icon.history{background:#fef3e2;color:var(--warning-color)}
+.subject-icon.geography{background:#ebf5fb;color:var(--secondary-color)}
+.subject-icon.language{background:#fdedec;color:var(--danger-color)}
+.subject-icon.general{background:#f4ecf7;color:#8e44ad}
+.subject-icon i{font-size:26px}
+.subject-card h3{font-size:1rem;font-weight:600;color:var(--gray-900);margin-bottom:4px}
+.subject-card p{font-size:.8rem;color:var(--gray-500);line-height:1.4}
+.bottom-nav{position:fixed;bottom:env(safe-area-inset-bottom,12px);left:50%;transform:translateX(-50%);width:min(calc(100vw - 24px),430px);background:rgba(255,255,255,.95);display:flex;justify-content:space-around;padding:12px 16px calc(18px + env(safe-area-inset-bottom,0));border-radius:32px;border:1px solid rgba(155,89,182,.12);box-shadow:0 24px 50px rgba(37,37,73,.12);backdrop-filter:blur(12px);z-index:1000;pointer-events:auto}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:none;color:var(--gray-500);font-size:.75rem;cursor:pointer;transition:var(--transition-fast);padding:8px 14px;border-radius:18px;touch-action:manipulation;pointer-events:auto}
+.nav-item.active{color:var(--primary-color);background:rgba(155,89,182,.12)}
+.nav-item i{font-size:1.25rem}
+.nav-item:hover{color:var(--primary-color);background:var(--primary-light)}
+.quiz-progress{padding:0 20px 16px}
+.quiz-progress .progress-bar{margin-bottom:8px}
+.progress-label{display:block;text-align:center;font-size:.85rem;color:var(--gray-500)}
+.quiz-content{flex:1;padding:0 20px;display:flex;flex-direction:column}
+.question-card{background:var(--gray-100);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px 20px;margin-bottom:24px}
+.question-number{display:block;font-size:.9rem;color:var(--gray-500);margin-bottom:8px}
+.question-card h2{font-size:1.35rem;font-weight:600;color:var(--gray-900);line-height:1.4}
+.options-container{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.option-btn{display:flex;align-items:center;gap:12px;background:var(--white);border:2px solid var(--gray-200);border-radius:var(--radius);padding:16px 20px;cursor:pointer;transition:var(--transition-fast);text-align:left}
+.option-btn:hover:not(.disabled){border-color:var(--primary-color);background:var(--primary-light)}
+.option-btn.selected{border-color:var(--primary-color);background:var(--primary-light)}
+.option-btn.correct{border-color:var(--success-color);background:#d4edda}
+.option-btn.wrong{border-color:var(--danger-color);background:#f8d7da}
+.option-btn.disabled{cursor:not-allowed;opacity:.7}
+.option-letter{width:32px;height:32px;border-radius:var(--radius-full);background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--primary-color);flex-shrink:0}
+.option-btn.correct .option-letter{background:var(--success-color);color:var(--white)}
+.option-btn.wrong .option-letter{background:var(--danger-color);color:var(--white)}
+.option-text{font-size:1rem;color:var(--gray-800)}
+.feedback-container{display:none;text-align:center;margin-bottom:24px}
+.feedback-container.show{display:block;animation:fadeIn .3s ease}
+.feedback-content{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px}
+.feedback-content i{font-size:1.5rem}
+.feedback-content.correct i{color:var(--success-color)}
+.feedback-content.wrong i{color:var(--danger-color)}
+.feedback-content span{font-size:1.1rem;font-weight:600}
+.reward-animation{background:var(--gray-100);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--gray-500)}
+.reward-animation i{font-size:2rem;color:var(--primary-color)}
+.reward-animation.animate i{animation:bounce .5s ease infinite}
+.quiz-footer{display:flex;gap:12px;padding:20px;background:var(--white);border-top:1px solid var(--gray-200)}
+.quiz-footer .btn-secondary,.quiz-footer .btn-primary{flex:1}
+.results-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.results-icon{width:100px;height:100px;background:linear-gradient(135deg,var(--warning-color),#f1c40f);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;margin-bottom:24px;animation:pulse 2s ease infinite}
+.results-icon i{font-size:48px;color:var(--white)}
+.results-content h1{font-size:1.75rem;font-weight:700;color:var(--gray-900);margin-bottom:16px}
+.score-display{margin-bottom:32px}
+.score-value{display:block;font-size:3.5rem;font-weight:700;color:var(--primary-color);line-height:1}
+.score-label{font-size:1rem;color:var(--gray-500)}
+.results-stats{display:flex;justify-content:center;gap:32px;margin-bottom:32px}
+.stat{display:flex;flex-direction:column;align-items:center}
+.stat i{font-size:1.5rem;margin-bottom:4px}
+.stat i.fa-check-circle{color:var(--success-color)}
+.stat i.fa-times-circle{color:var(--danger-color)}
+.stat i.fa-forward{color:var(--warning-color)}
+.stat span{font-size:1.5rem;font-weight:700;color:var(--gray-900)}
+.stat label{font-size:.85rem;color:var(--gray-500)}
+.rewards-earned{background:var(--gray-100);border-radius:var(--radius-lg);padding:20px;width:100%;margin-bottom:32px}
+.rewards-earned h3{font-size:1rem;font-weight:600;margin-bottom:12px}
+.reward-items{display:flex;justify-content:center;gap:24px}
+.reward-item{display:flex;align-items:center;gap:8px}
+.reward-item i{font-size:1.25rem}
+.reward-item i.fa-coins{color:var(--warning-color)}
+.reward-item i.fa-star{color:var(--primary-color)}
+.reward-item span{font-weight:600;color:var(--gray-800)}
+.results-actions{display:flex;flex-direction:column;gap:12px;width:100%}
+.profile-content{flex:1;overflow-y:auto;padding:0 20px 100px}
+.profile-card{text-align:center;padding:24px 0;border-bottom:1px solid var(--gray-200);margin-bottom:24px}
+.profile-avatar{position:relative;display:inline-block;margin-bottom:16px}
+.profile-avatar img{width:100px;height:100px;border-radius:var(--radius-full);border:4px solid var(--primary-light)}
+.online-indicator{position:absolute;bottom:8px;right:8px;width:20px;height:20px;background:var(--success-color);border:3px solid var(--white);border-radius:var(--radius-full)}
+.profile-card h2{font-size:1.5rem;font-weight:700;color:var(--gray-900);margin-bottom:8px}
+.level-info{display:flex;justify-content:center;gap:16px;margin-bottom:12px}
+.level{color:var(--primary-color);font-weight:600}
+.xp{color:var(--gray-500)}
+.profile-card .progress-bar{max-width:280px;margin:0 auto}
+.rewards-section{margin-bottom:24px}
+.rewards-section h3,.leaderboard-preview h3{font-size:1.1rem;font-weight:600;margin-bottom:16px}
+.rewards-overview{display:flex;gap:12px;margin-bottom:16px}
+.reward-stat{flex:1;display:flex;align-items:center;gap:8px;background:var(--gray-100);padding:12px 16px;border-radius:var(--radius)}
+.reward-stat i{font-size:1.25rem}
+.reward-stat i.fa-coins{color:var(--warning-color)}
+.reward-stat i.fa-star{color:var(--primary-color)}
+.reward-stat span{font-weight:600;color:var(--gray-700)}
+.achievements-list{display:flex;flex-direction:column;gap:12px}
+.achievement-item{display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:16px;transition:var(--transition)}
+.achievement-item:hover{box-shadow:var(--shadow-sm)}
+.achievement-item.locked{opacity:.6}
+.achievement-icon{width:48px;height:48px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--gray-200);color:var(--gray-500)}
+.achievement-icon.gold{background:linear-gradient(135deg,#f1c40f,#f39c12);color:var(--white)}
+.achievement-icon.blue{background:linear-gradient(135deg,var(--secondary-color),#2980b9);color:var(--white)}
+.achievement-icon i{font-size:1.25rem}
+.achievement-info h4{font-size:1rem;font-weight:600;color:var(--gray-900);margin-bottom:4px}
+.achievement-info p{font-size:.85rem;color:var(--gray-500);line-height:1.4}
+.leaderboard-preview{margin-bottom:24px}
+.leaderboard-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.leaderboard-item{display:flex;align-items:center;padding:12px 16px;background:var(--gray-100);border-radius:var(--radius)}
+.leaderboard-item.highlight{background:var(--primary-light)}
+.leaderboard-item .rank{font-weight:600;color:var(--gray-600);margin-right:12px;min-width:24px}
+.leaderboard-item .name{flex:1;font-weight:500;color:var(--gray-800)}
+.leaderboard-item .xp-score{font-weight:600;color:var(--primary-color)}
+.leaderboard-content{flex:1;overflow-y:auto;padding:20px 20px 100px}
+.leaderboard-dashboard{display:grid;gap:16px;margin-bottom:22px;background:linear-gradient(135deg,rgba(155,89,182,.12),rgba(52,152,219,.12));border:1px solid rgba(155,89,182,.18);border-radius:24px;padding:18px}
+.leaderboard-profile-card{display:flex;align-items:center;gap:14px}
+.leaderboard-profile-card img{width:64px;height:64px;border-radius:var(--radius-full);border:2px solid rgba(155,89,182,.2)}
+.leaderboard-profile-card span{display:block;color:var(--gray-500);font-size:.85rem;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+.leaderboard-profile-card h2{font-size:1.2rem;margin-bottom:4px;color:var(--gray-900)}
+.leaderboard-profile-card p{color:var(--gray-600);font-size:.9rem}
+.leaderboard-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.badge-card{background:var(--white);border-radius:18px;padding:14px 16px;border:1px solid rgba(155,89,182,.12);display:flex;justify-content:space-between;align-items:center}
+.badge-card span{color:var(--gray-500);font-size:.85rem}
+.badge-card strong{color:var(--primary-color);font-size:1.1rem}
+.top-three{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin-bottom:32px;padding-top:40px}
+.top-player{display:flex;flex-direction:column;align-items:center;position:relative}
+.top-player img{width:64px;height:64px;border-radius:var(--radius-full);border:3px solid var(--gray-300);margin-bottom:8px}
+.top-player.first img{width:80px;height:80px;border-color:#f1c40f}
+.top-player.second img{border-color:#bdc3c7}
+.top-player.third img{border-color:#cd6133}
+.crown{position:absolute;top:-30px;color:#f1c40f;font-size:1.5rem}
+.rank-badge{position:absolute;top:50px;right:-5px;width:24px;height:24px;background:var(--gray-600);color:var(--white);border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.top-player.first .rank-badge{background:#f1c40f;color:var(--gray-900);top:60px}
+.top-player.second .rank-badge{background:#bdc3c7}
+.top-player.third .rank-badge{background:#cd6133}
+.top-player .name{font-weight:600;color:var(--gray-800);font-size:.9rem}
+.top-player .xp{font-size:.85rem;color:var(--primary-color);font-weight:600}
+.full-leaderboard{display:flex;flex-direction:column;gap:8px}
+.full-leaderboard .leaderboard-item{display:flex;align-items:center;gap:12px}
+.full-leaderboard .leaderboard-item img{width:40px;height:40px;border-radius:var(--radius-full)}
+.achievements-content{flex:1;overflow-y:auto;padding:20px 20px 100px}
+.achievements-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.achievement-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:20px;text-align:center;transition:var(--transition)}
+.achievement-card:hover{box-shadow:var(--shadow)}
+.achievement-card.locked{opacity:.5}
+.achievement-card .achievement-icon{width:64px;height:64px;margin:0 auto 12px;border-radius:var(--radius-full)}
+.achievement-card h4{font-size:.95rem;font-weight:600;color:var(--gray-900);margin-bottom:4px}
+.achievement-card p{font-size:.8rem;color:var(--gray-500);line-height:1.4}
+.achievement-card .progress-bar{margin-top:12px;height:6px}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:2000;pointer-events:auto}
+.modal.show{display:flex;animation:fadeIn .2s ease}
+.modal-content{background:var(--white);border-radius:var(--radius-xl) var(--radius-xl) 0 0;width:100%;max-width:430px;max-height:80vh;overflow-y:auto;animation:slideUp .3s ease}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--gray-200);position:sticky;top:0;background:var(--white)}
+.modal-header h2{font-size:1.25rem;font-weight:600}
+.close-btn{width:36px;height:36px;border-radius:var(--radius-full);border:none;background:var(--gray-100);color:var(--gray-600);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition-fast)}
+.close-btn:hover{background:var(--gray-200)}
+.notifications-list{padding:16px 20px}
+.notification-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--gray-200)}
+.notification-item:last-child{border-bottom:none}
+.notification-icon{width:44px;height:44px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.notification-icon.reward{background:#fef3e2;color:var(--warning-color)}
+.notification-icon.achievement{background:var(--primary-light);color:var(--primary-color)}
+.notification-icon.reminder{background:#ebf5fb;color:var(--secondary-color)}
+.notification-content h4{font-size:.95rem;font-weight:600;color:var(--gray-900);margin-bottom:4px}
+.notification-content p{font-size:.85rem;color:var(--gray-500);margin-bottom:4px}
+.notification-time{font-size:.8rem;color:var(--gray-400)}
+.settings-list{padding:8px 0}
+.setting-item{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--gray-100)}
+.setting-item.clickable{cursor:pointer;transition:var(--transition-fast)}
+.setting-item.clickable:hover{background:var(--gray-100)}
+.setting-item.danger{color:var(--danger-color)}
+.setting-info{display:flex;align-items:center;gap:16px}
+.setting-info i{width:24px;text-align:center;color:var(--gray-600)}
+.setting-item.danger .setting-info i{color:var(--danger-color)}
+.toggle-switch{position:relative;display:inline-block;width:52px;height:28px}
+.toggle-switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:var(--gray-300);transition:var(--transition-fast);border-radius:28px}
+.slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;bottom:3px;background-color:var(--white);transition:var(--transition-fast);border-radius:var(--radius-full)}
+input:checked+.slider{background-color:var(--primary-color)}
+input:checked+.slider:before{transform:translateX(24px)}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--gray-900);color:var(--white);padding:12px 24px;border-radius:var(--radius-lg);display:flex;align-items:center;gap:8px;opacity:0;transition:var(--transition);z-index:3000}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast i{color:var(--success-color)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes confetti-fall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.confetti-container{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:9999;overflow:hidden}
+.confetti{position:absolute;width:10px;height:10px;animation:confetti-fall 3s ease-out forwards}
+@media(max-width:420px){
+    .app-container{border-radius:24px}
+    .home-content,.leaderboard-content,.achievements-content,.profile-content{padding-bottom:130px}
+    .subjects-grid{gap:10px}
+    .subject-card{padding:16px 12px}
+    .subject-icon{width:48px;height:48px}
+    .mission-card,.achievement-card,.dashboard-card,.rewards-earned,.leaderboard-item,.notification-item,.setting-item{padding:14px}
+    .bottom-nav{width:min(calc(100vw - 16px),430px);padding:12px 12px calc(18px + env(safe-area-inset-bottom,0))}
+    .top-three{gap:8px}
+    .top-player img{width:56px;height:56px}
+    .top-player.first img{width:72px;height:72px}
+}
+/* Mission completed state */
+.mission-card.completed {
+    background: linear-gradient(135deg, rgba(46,204,113,0.08), rgba(255,255,255,0.95));
+    border-color: var(--success-color);
+}
+.mission-card.completed .btn-mission {
+    background: var(--success-color);
+}
+.mission-card.completed .btn-mission:hover {
+    background: #27ae60;
+}
+.cash-section {
+    margin-bottom: 16px;
+    text-align: center;
+}
+.cash-section .btn-primary {
+    margin-bottom: 8px;
+}
+#cash-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+    </style>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="app-logo"><i class="fas fa-graduation-cap"></i></div>
+            <h1>Learning made fun and engaging!</h1>
+            <p>Explore quizzes, earn rewards, and level up your knowledge for Quality Education.</p>
+            <div class="splash-image">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=250&fit=crop" alt="Learning Journey">
+                <div class="image-overlay"><span>Your Learning Journey Begins!</span></div>
+            </div>
+            <button class="btn-primary" onclick="showScreen('home-screen')">Get Started <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen">
+        <header class="app-header">
+            <div class="logo-small"><i class="fas fa-graduation-cap"></i></div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="showNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="avatar-btn" onclick="showScreen('profile-screen')">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Chace" alt="Profile">
+                </button>
+            </div>
+        </header>
+        <main class="home-content">
+            <section class="dashboard-card">
+                <div class="profile-summary">
+                    <div class="profile-avatar-large">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Chace" alt="Profile">
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="profile-details">
+                        <span class="profile-label">Profile</span>
+                        <h2 id="home-username">Chace Zielle</h2>
+                        <p id="home-level-xp">Level 7 · XP: 1250 / 2000</p>
+                    </div>
+                </div>
+                <div class="dashboard-counters">
+                    <div class="dashboard-pill"><i class="fas fa-coins"></i><span id="home-coins">345 Coins</span></div>
+                    <div class="dashboard-pill"><i class="fas fa-star"></i><span id="home-stars">12 Stars</span></div>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <span>Learning Progress</span>
+                        <span id="home-progress-pct">0%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" id="home-progress-bar" style="width:0%"></div></div>
+                </div>
+            </section>
+
+            <section class="missions-section">
+                <h2>Today's Missions</h2>
+                <div class="mission-card" id="mission-science">
+                    <div class="mission-icon science"><i class="fas fa-book-open"></i></div>
+                    <div class="mission-info">
+                        <h3>Science Explorer</h3>
+                        <span class="mission-category">General Science</span>
+                        <div class="mission-meta">
+                            <span class="coins"><i class="fas fa-coins"></i> 150 Coins</span>
+                            <span class="progress-text" id="science-pct">0% Complete</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" id="science-progress" style="width:0%"></div></div>
+                    </div>
+                    <button class="btn-mission" id="science-btn" onclick="startMission('science', 'Science Explorer')">Start Mission</button>
+                </div>
+                <div class="mission-card" id="mission-math">
+                    <div class="mission-icon math"><i class="fas fa-lightbulb"></i></div>
+                    <div class="mission-info">
+                        <h3>Algebra Challenge</h3>
+                        <span class="mission-category">Mathematics</span>
+                        <div class="mission-meta">
+                            <span class="coins"><i class="fas fa-coins"></i> 120 Coins</span>
+                            <span class="progress-text" id="math-pct">0% Complete</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" id="math-progress" style="width:0%"></div></div>
+                    </div>
+                    <button class="btn-mission" id="math-btn" onclick="startMission('math', 'Algebra Challenge')">Start Mission</button>
+                </div>
+                <button class="btn-quiz" onclick="startQuickQuiz()"><i class="fas fa-play-circle"></i> Play Quiz</button>
+            </section>
+
+            <section class="subjects-section">
+                <h2>Subjects</h2>
+                <div class="subjects-grid">
+                    <div class="subject-card" onclick="selectSubject('math')"><div class="subject-icon math"><i class="fas fa-book-open"></i></div><h3>Mathematics</h3><p>Master numbers and calculations.</p></div>
+                    <div class="subject-card" onclick="selectSubject('science')"><div class="subject-icon science"><i class="fas fa-atom"></i></div><h3>Science</h3><p>Explore the world's mysteries.</p></div>
+                    <div class="subject-card" onclick="selectSubject('history')"><div class="subject-icon history"><i class="fas fa-landmark"></i></div><h3>History</h3><p>Journey through time.</p></div>
+                    <div class="subject-card" onclick="selectSubject('geography')"><div class="subject-icon geography"><i class="fas fa-globe-americas"></i></div><h3>Geography</h3><p>Discover our planet.</p></div>
+                    <div class="subject-card" onclick="selectSubject('language')"><div class="subject-icon language"><i class="fas fa-language"></i></div><h3>Language</h3><p>Master communication.</p></div>
+                    <div class="subject-card" onclick="selectSubject('general')"><div class="subject-icon general"><i class="fas fa-brain"></i></div><h3>General Knowledge</h3><p>Test your overall knowledge.</p></div>
+                </div>
+            </section>
+        </main>
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showScreen('home-screen')"><i class="fas fa-home"></i><span>Home</span></button>
+            <button class="nav-item" onclick="showScreen('leaderboard-screen')"><i class="fas fa-trophy"></i><span>Leaderboard</span></button>
+            <button class="nav-item" onclick="showScreen('achievements-screen')"><i class="fas fa-medal"></i><span>Achievements</span></button>
+            <button class="nav-item" onclick="showScreen('profile-screen')"><i class="fas fa-user"></i><span>Profile</span></button>
+        </nav>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="screen">
+        <header class="quiz-header">
+            <button class="back-btn" onclick="exitQuiz()"><i class="fas fa-chevron-left"></i></button>
+            <h1 id="quiz-title">General Knowledge</h1>
+            <button class="icon-btn"><i class="fas fa-lightbulb"></i></button>
+        </header>
+        <div class="quiz-progress">
+            <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar"></div></div>
+            <span class="progress-label" id="question-counter">Question 1 of 5</span>
+        </div>
+        <main class="quiz-content">
+            <div class="question-card">
+                <span class="question-number" id="question-number">Question 1:</span>
+                <h2 id="question-text">Loading...</h2>
+            </div>
+            <div class="options-container" id="options-container"></div>
+            <div class="feedback-container" id="feedback-container">
+                <div class="feedback-content"><i class="fas fa-check-circle"></i><span>Correct! +10 Coins</span></div>
+                <div class="reward-animation" id="reward-animation"><i class="fas fa-award"></i><span>Keep going!</span></div>
+            </div>
+        </main>
+        <footer class="quiz-footer">
+            <button class="btn-secondary" onclick="skipQuestion()">Skip</button>
+            <button class="btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+        </footer>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="results-content">
+            <div class="results-icon"><i class="fas fa-trophy"></i></div>
+            <h1>Quiz Complete!</h1>
+            <div class="score-display">
+                <span class="score-value" id="final-score">0</span>
+                <span class="score-label">Points Earned</span>
+            </div>
+            <div class="results-stats">
+                <div class="stat"><i class="fas fa-check-circle"></i><span id="correct-answers">0</span><label>Correct</label></div>
+                <div class="stat"><i class="fas fa-times-circle"></i><span id="wrong-answers">0</span><label>Wrong</label></div>
+                <div class="stat"><i class="fas fa-forward"></i><span id="skipped-answers">0</span><label>Skipped</label></div>
+            </div>
+            <div class="rewards-earned">
+                <h3>Rewards Earned</h3>
+                <div class="reward-items">
+                    <div class="reward-item"><i class="fas fa-coins"></i><span id="coins-earned">+50 Coins</span></div>
+                    <div class="reward-item"><i class="fas fa-star"></i><span id="xp-earned">+100 XP</span></div>
+                </div>
+            </div>
+            <div class="results-actions">
+                <button class="btn-primary" onclick="playAgain()">Play Again</button>
+                <button class="btn-secondary" onclick="showScreen('home-screen')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profile-screen" class="screen">
+        <header class="profile-header">
+            <h1>Profile</h1>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="showSettings()"><i class="fas fa-cog"></i></button>
+                <button class="avatar-btn small"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Chace" alt="Profile"></button>
+            </div>
+        </header>
+        <main class="profile-content">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Chace" alt="Profile">
+                    <span class="online-indicator"></span>
+                </div>
+                <h2 id="profile-name">Chace Zielle</h2>
+                <div class="level-info">
+                    <span class="level">Level <span id="user-level">7</span></span>
+                    <span class="xp">XP: <span id="user-xp">1250</span>/2000</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="xp-progress" style="width:62.5%"></div></div>
+            </div>
+            <section class="rewards-section">
+                <h3>Rewards & Achievements</h3>
+                <div class="rewards-overview">
+                    <div class="reward-stat"><i class="fas fa-coins"></i><span id="total-coins">345 Coins</span></div>
+                    <div class="reward-stat"><i class="fas fa-star"></i><span id="total-stars">12 Stars</span></div>
+                </div>
+                <div class="cash-section">
+                    <button class="btn-primary" onclick="cashOut()">Cash Out</button>
+                    <p id="cash-value">$0.00</p>
+                    <p id="coin-value">0 Coins</p>
+                </div>
+                <div class="achievements-list">
+                    <div class="achievement-item"><div class="achievement-icon gold"><i class="fas fa-trophy"></i></div><div class="achievement-info"><h4>Quiz Conqueror</h4><p>Completed 10 quizzes with a perfect score.</p></div></div>
+                    <div class="achievement-item"><div class="achievement-icon blue"><i class="fas fa-book-reader"></i></div><div class="achievement-info"><h4>Knowledge Seeker</h4><p>Explored 3 new subjects and aced the introductory levels.</p></div></div>
+                    <div class="achievement-item locked"><div class="achievement-icon"><i class="fas fa-fire"></i></div><div class="achievement-info"><h4>Streak Master</h4><p>Maintain a 7-day learning streak. (3/7 days)</p></div></div>
+                </div>
+            </section>
+            <section class="leaderboard-preview">
+                <h3>Leaderboard</h3>
+                <div class="leaderboard-list">
+                    <div class="leaderboard-item"><span class="rank">1.</span><span class="name">EpicLearner Zoe</span><span class="xp-score">2500 XP</span></div>
+                    <div class="leaderboard-item"><span class="rank">2.</span><span class="name">BrainyBot Sam</span><span class="xp-score">2300 XP</span></div>
+                    <div class="leaderboard-item highlight"><span class="rank">7.</span><span class="name">Chace Zielle (You)</span><span class="xp-score" id="profile-xp-score">1250 XP</span></div>
+                </div>
+                <button class="btn-link" onclick="showScreen('leaderboard-screen')">View Full Leaderboard</button>
+            </section>
+        </main>
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="showScreen('home-screen')"><i class="fas fa-home"></i><span>Home</span></button>
+            <button class="nav-item" onclick="showScreen('leaderboard-screen')"><i class="fas fa-trophy"></i><span>Leaderboard</span></button>
+            <button class="nav-item" onclick="showScreen('achievements-screen')"><i class="fas fa-medal"></i><span>Achievements</span></button>
+            <button class="nav-item active" onclick="showScreen('profile-screen')"><i class="fas fa-user"></i><span>Profile</span></button>
+        </nav>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboard-screen" class="screen">
+        <header class="page-header">
+            <button class="back-btn" onclick="showScreen('home-screen')"><i class="fas fa-chevron-left"></i></button>
+            <h1>Leaderboard</h1>
+            <div class="header-tabs">
+                <button class="tab-btn active" onclick="switchLeaderboard('weekly')">Weekly</button>
+                <button class="tab-btn" onclick="switchLeaderboard('alltime')">All Time</button>
+            </div>
+        </header>
+        <main class="leaderboard-content">
+            <section class="leaderboard-dashboard">
+                <div class="leaderboard-profile-card">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Chace" alt="Your profile">
+                    <div><span>Your Profile</span><h2>Chace Zielle</h2><p>Ranked #7 · <span id="lb-xp">1250</span> XP</p></div>
+                </div>
+                <div class="leaderboard-badges">
+                    <div class="badge-card"><span>Top Weekly</span><strong>3rd</strong></div>
+                    <div class="badge-card"><span>Streak</span><strong>5 days</strong></div>
+                </div>
+            </section>
+            <div class="top-three">
+                <div class="top-player second"><div class="rank-badge">2</div><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sam" alt="Sam"><span class="name">Sam</span><span class="xp">2300 XP</span></div>
+                <div class="top-player first"><div class="crown"><i class="fas fa-crown"></i></div><div class="rank-badge">1</div><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Zoe" alt="Zoe"><span class="name">Zoe</span><span class="xp">2500 XP</span></div>
+                <div class="top-player third"><div class="rank-badge">3</div><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="Alex"><span class="name">Alex</span><span class="xp">2100 XP</span></div>
+            </div>
+            <div class="full-leaderboard" id="full-leaderboard"></div>
+        </main>
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="showScreen('home-screen')"><i class="fas fa-home"></i><span>Home</span></button>
+            <button class="nav-item active" onclick="showScreen('leaderboard-screen')"><i class="fas fa-trophy"></i><span>Leaderboard</span></button>
+            <button class="nav-item" onclick="showScreen('achievements-screen')"><i class="fas fa-medal"></i><span>Achievements</span></button>
+            <button class="nav-item" onclick="showScreen('profile-screen')"><i class="fas fa-user"></i><span>Profile</span></button>
+        </nav>
+    </div>
+
+    <!-- Achievements Screen -->
+    <div id="achievements-screen" class="screen">
+        <header class="page-header">
+            <button class="back-btn" onclick="showScreen('home-screen')"><i class="fas fa-chevron-left"></i></button>
+            <h1>Achievements</h1>
+            <span class="achievement-count" id="achievement-count">5/20</span>
+        </header>
+        <main class="achievements-content">
+            <div class="achievements-grid" id="achievements-grid"></div>
+        </main>
+        <nav class="bottom-nav">
+            <button class="nav-item" onclick="showScreen('home-screen')"><i class="fas fa-home"></i><span>Home</span></button>
+            <button class="nav-item" onclick="showScreen('leaderboard-screen')"><i class="fas fa-trophy"></i><span>Leaderboard</span></button>
+            <button class="nav-item active" onclick="showScreen('achievements-screen')"><i class="fas fa-medal"></i><span>Achievements</span></button>
+            <button class="nav-item" onclick="showScreen('profile-screen')"><i class="fas fa-user"></i><span>Profile</span></button>
+        </nav>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notifications-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2>Notifications</h2><button class="close-btn" onclick="closeModal('notifications-modal')"><i class="fas fa-times"></i></button></div>
+            <div class="notifications-list" id="notifications-list"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2>Settings</h2><button class="close-btn" onclick="closeModal('settings-modal')"><i class="fas fa-times"></i></button></div>
+            <div class="settings-list">
+                <div class="setting-item"><div class="setting-info"><i class="fas fa-bell"></i><span>Push Notifications</span></div><label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="setting-item"><div class="setting-info"><i class="fas fa-volume-up"></i><span>Sound Effects</span></div><label class="toggle-switch"><input type="checkbox" id="sound-toggle" checked><span class="slider"></span></label></div>
+                <div class="setting-item"><div class="setting-info"><i class="fas fa-music"></i><span>Background Music</span></div><label class="toggle-switch"><input type="checkbox" id="music-toggle"><span class="slider"></span></label></div>
+                <div class="setting-item"><div class="setting-info"><i class="fas fa-moon"></i><span>Dark Mode</span></div><label class="toggle-switch"><input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()"><span class="slider"></span></label></div>
+                <div class="setting-item clickable" onclick="editProfile()"><div class="setting-info"><i class="fas fa-user-edit"></i><span>Edit Profile</span></div><i class="fas fa-chevron-right"></i></div>
+                <div class="setting-item clickable" onclick="showAbout()"><div class="setting-info"><i class="fas fa-info-circle"></i><span>About</span></div><i class="fas fa-chevron-right"></i></div>
+                <div class="setting-item clickable danger" onclick="logout()"><div class="setting-info"><i class="fas fa-sign-out-alt"></i><span>Logout</span></div><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"><i class="fas fa-check-circle"></i><span id="toast-message">Achievement Unlocked!</span></div>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2>About the Game</h2><button class="close-btn" onclick="closeModal('about-modal')"><i class="fas fa-times"></i></button></div>
+            <div style="padding: 20px; overflow-y: auto;">
+                <div class="about">
+                    <p style="margin-bottom: 15px; line-height: 1.6;">
+                        This game is an interactive quiz platform where players learn and earn by answering knowledge-based questions. It promotes <b>SDG 4: Quality Education</b> by making learning engaging, accessible, and rewarding.
+                    </p>
+                    <p style="margin-bottom: 15px; line-height: 1.6;">
+                        It also supports <b>SDG 8: Decent Work and Economic Growth</b> through its earning rewards system, <b>SDG 9: Industry, Innovation and Infrastructure</b> as a digital learning platform, and <b>SDG 10: Reduced Inequalities</b> by providing accessible learning opportunities for more people.
+                    </p>
+                    <h3 style="text-align: center; margin-top: 20px; color: var(--primary-color);">Learn. Play. Earn.</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== Game State =====
+const gameState = {
+    currentScreen: 'splash-screen',
+    user: {
+        name: 'Chace Zielle',
+        level: 7,
+        xp: 1250,
+        xpToNextLevel: 2000,
+        coins: 345,
+        stars: 12,
+        streak: 3
+    },
+    quiz: {
+        currentQuestion: 0,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        skipped: 0,
+        questions: [],
+        selectedAnswer: null,
+        answered: false,
+        subject: 'general',
+        title: 'General Knowledge'
+    },
+    // Mission progress: tracks correct answers per mission subject
+    missions: {
+        science: { correct: 0, total: 5, completed: false },
+        math: { correct: 0, total: 5, completed: false }
+    },
+    settings: { sound: true, music: false, darkMode: false }
+};
+
+// ===== Question Database =====
+const questionsDB = {
+    general: [
+        { question: "What is 2 + 2?", options: ["3","4","5","6"], correct: 1 },
+        { question: "What is the capital of France?", options: ["London","Berlin","Paris","Madrid"], correct: 2 },
+        { question: "Which planet is known as the Red Planet?", options: ["Venus","Mars","Jupiter","Saturn"], correct: 1 },
+        { question: "What is the largest ocean on Earth?", options: ["Atlantic","Indian","Arctic","Pacific"], correct: 3 },
+        { question: "How many continents are there?", options: ["5","6","7","8"], correct: 2 }
+    ],
+    math: [
+        { question: "What is 15 × 8?", options: ["100","110","120","130"], correct: 2 },
+        { question: "What is the square root of 144?", options: ["10","11","12","14"], correct: 2 },
+        { question: "Solve: 3x + 5 = 20. What is x?", options: ["3","4","5","6"], correct: 2 },
+        { question: "What is 25% of 200?", options: ["25","40","50","75"], correct: 2 },
+        { question: "What is 7³?", options: ["21","49","343","2401"], correct: 2 }
+    ],
+    science: [
+        { question: "What is the chemical symbol for water?", options: ["O2","CO2","H2O","NaCl"], correct: 2 },
+        { question: "What is the hardest natural substance?", options: ["Gold","Iron","Diamond","Platinum"], correct: 2 },
+        { question: "What gas do plants absorb from the atmosphere?", options: ["Oxygen","Nitrogen","Carbon Dioxide","Hydrogen"], correct: 2 },
+        { question: "What is the speed of light?", options: ["300 km/s","3,000 km/s","30,000 km/s","300,000 km/s"], correct: 3 },
+        { question: "What is the atomic number of Carbon?", options: ["4","6","8","12"], correct: 1 }
+    ],
+    history: [
+        { question: "In which year did World War II end?", options: ["1943","1944","1945","1946"], correct: 2 },
+        { question: "Who was the first President of the United States?", options: ["Thomas Jefferson","John Adams","George Washington","Benjamin Franklin"], correct: 2 },
+        { question: "The Great Wall of China was primarily built to protect against whom?", options: ["Japanese","Mongols","Russians","Indians"], correct: 1 },
+        { question: "Which ancient civilization built the pyramids at Giza?", options: ["Romans","Greeks","Egyptians","Persians"], correct: 2 },
+        { question: "In which year did the Titanic sink?", options: ["1910","1911","1912","1913"], correct: 2 }
+    ],
+    geography: [
+        { question: "What is the longest river in the world?", options: ["Amazon","Nile","Mississippi","Yangtze"], correct: 1 },
+        { question: "Which country has the largest population?", options: ["USA","India","China","Russia"], correct: 2 },
+        { question: "What is the smallest country in the world?", options: ["Monaco","San Marino","Vatican City","Liechtenstein"], correct: 2 },
+        { question: "Mount Everest is located in which mountain range?", options: ["Alps","Andes","Himalayas","Rockies"], correct: 2 },
+        { question: "Which desert is the largest in the world?", options: ["Gobi","Kalahari","Antarctic","Sahara"], correct: 2 }
+    ],
+    language: [
+        { question: "How many letters are in the English alphabet?", options: ["24","25","26","27"], correct: 2 },
+        { question: "What is the plural of 'goose'?", options: ["Gooses","Geese","Goosen","Geeses"], correct: 1 },
+        { question: "Which word is a synonym for 'happy'?", options: ["Sad","Angry","Joyful","Tired"], correct: 2 },
+        { question: "What is the past tense of 'run'?", options: ["Runned","Running","Ran","Runs"], correct: 2 },
+        { question: "Which is the correct spelling?", options: ["Accomodate","Accommodate","Acommodate","Acomodate"], correct: 1 }
+    ]
+};
+
+const achievementsData = [
+    { id:1, name:"First Steps", description:"Complete your first quiz", icon:"fa-shoe-prints", color:"blue", unlocked:true },
+    { id:2, name:"Quiz Conqueror", description:"Complete 10 quizzes with perfect scores", icon:"fa-trophy", color:"gold", unlocked:true },
+    { id:3, name:"Knowledge Seeker", description:"Explore 3 different subjects", icon:"fa-book-reader", color:"blue", unlocked:true },
+    { id:4, name:"Streak Master", description:"Maintain a 7-day learning streak", icon:"fa-fire", color:"orange", unlocked:false, progress:43 },
+    { id:5, name:"Speed Demon", description:"Answer 5 questions in under 30 seconds", icon:"fa-bolt", color:"gold", unlocked:true },
+    { id:6, name:"Perfect Score", description:"Get 100% on any quiz", icon:"fa-star", color:"gold", unlocked:true },
+    { id:7, name:"Math Wizard", description:"Complete all Math challenges", icon:"fa-calculator", color:"purple", unlocked:false, progress:60 },
+    { id:8, name:"Science Expert", description:"Complete all Science challenges", icon:"fa-flask", color:"green", unlocked:false, progress:75 },
+    { id:9, name:"History Buff", description:"Complete all History challenges", icon:"fa-landmark", color:"brown", unlocked:false, progress:20 },
+    { id:10, name:"World Explorer", description:"Complete all Geography challenges", icon:"fa-globe-americas", color:"blue", unlocked:false, progress:40 },
+    { id:11, name:"Linguist", description:"Complete all Language challenges", icon:"fa-language", color:"red", unlocked:false, progress:80 },
+    { id:12, name:"Coin Collector", description:"Earn 1000 coins total", icon:"fa-coins", color:"gold", unlocked:false, progress:35 },
+    { id:13, name:"Level Up!", description:"Reach Level 10", icon:"fa-arrow-up", color:"purple", unlocked:false, progress:70 },
+    { id:14, name:"Social Butterfly", description:"Invite 5 friends to play", icon:"fa-users", color:"blue", unlocked:false, progress:0 },
+    { id:15, name:"Night Owl", description:"Complete a quiz after midnight", icon:"fa-moon", color:"purple", unlocked:false, progress:0 },
+    { id:16, name:"Early Bird", description:"Complete a quiz before 7 AM", icon:"fa-sun", color:"orange", unlocked:false, progress:0 },
+    { id:17, name:"Comeback Kid", description:"Improve your score 3 times in a row", icon:"fa-redo", color:"green", unlocked:false, progress:33 },
+    { id:18, name:"Curious Mind", description:"Use hints 10 times", icon:"fa-lightbulb", color:"yellow", unlocked:false, progress:50 },
+    { id:19, name:"Challenge Accepted", description:"Complete a daily challenge", icon:"fa-calendar-check", color:"blue", unlocked:false, progress:0 },
+    { id:20, name:"Legend", description:"Reach the top 10 on the leaderboard", icon:"fa-crown", color:"gold", unlocked:false, progress:0 }
+];
+
+const leaderboardData = [
+    { rank:1, name:"EpicLearner Zoe", xp:2500, avatar:"Zoe" },
+    { rank:2, name:"BrainyBot Sam", xp:2300, avatar:"Sam" },
+    { rank:3, name:"QuizMaster Alex", xp:2100, avatar:"Alex" },
+    { rank:4, name:"SmartCookie Emma", xp:1900, avatar:"Emma" },
+    { rank:5, name:"KnowledgeKing Max", xp:1700, avatar:"Max" },
+    { rank:6, name:"WisdomWonder Lily", xp:1400, avatar:"Lily" },
+    { rank:7, name:"Chace Zielle", xp:1250, avatar:"Chace", isUser:true },
+    { rank:8, name:"BrainStorm Jake", xp:1100, avatar:"Jake" },
+    { rank:9, name:"ThinkTank Mia", xp:950, avatar:"Mia" },
+    { rank:10, name:"MindMaster Noah", xp:800, avatar:"Noah" }
+];
+
+const notificationsData = [
+    { type:"reward", title:"Daily Bonus!", message:"Claim your 50 coins daily bonus", time:"2 min ago" },
+    { type:"achievement", title:"Achievement Unlocked!", message:"You earned 'Speed Demon' badge", time:"1 hour ago" },
+    { type:"reminder", title:"Continue Learning", message:"Don't break your streak! Complete a quiz today", time:"3 hours ago" }
+];
+
+// ===== Mission Progress Helpers =====
+function getMissionProgress(subject) {
+    const m = gameState.missions[subject];
+    if (!m) return 0;
+    return Math.min(100, Math.round((m.correct / m.total) * 100));
+}
+
+function updateMissionUI(subject) {
+    const pct = getMissionProgress(subject);
+    const m = gameState.missions[subject];
+    const pctEl = document.getElementById(subject + '-pct');
+    const barEl = document.getElementById(subject + '-progress');
+    const btnEl = document.getElementById(subject + '-btn');
+    const cardEl = document.getElementById('mission-' + subject);
+
+    if (pctEl) pctEl.textContent = pct + '% Complete';
+    if (barEl) barEl.style.width = pct + '%';
+
+    if (m && m.completed) {
+        if (btnEl) { btnEl.textContent = '✓ Completed'; btnEl.disabled = true; }
+        if (cardEl) cardEl.classList.add('completed');
+    } else {
+        if (btnEl) { btnEl.textContent = 'Start Mission'; btnEl.disabled = false; }
+        if (cardEl) cardEl.classList.remove('completed');
+    }
+
+    // Update overall learning progress (average of all missions)
+    updateOverallProgress();
+}
+
+function updateOverallProgress() {
+    const subjects = Object.keys(gameState.missions);
+    const avg = subjects.reduce((sum, s) => sum + getMissionProgress(s), 0) / subjects.length;
+    const pct = Math.round(avg);
+    const el = document.getElementById('home-progress-pct');
+    const bar = document.getElementById('home-progress-bar');
+    if (el) el.textContent = pct + '%';
+    if (bar) bar.style.width = pct + '%';
+}
+
+// ===== Screen Navigation =====
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(screenId);
+    if (target) {
+        target.classList.add('active');
+        gameState.currentScreen = screenId;
+        initializeScreen(screenId);
+    }
+    updateBottomNav(screenId);
+}
+
+function initializeScreen(screenId) {
+    switch(screenId) {
+        case 'leaderboard-screen': populateLeaderboard(); break;
+        case 'achievements-screen': populateAchievements(); break;
+        case 'profile-screen': updateProfileDisplay(); break;
+        case 'home-screen':
+            updateHomeDashboard();
+            updateMissionUI('science');
+            updateMissionUI('math');
+            break;
+    }
+}
+
+function updateBottomNav(screenId) {
+    document.querySelectorAll('.bottom-nav .nav-item').forEach(i => i.classList.remove('active'));
+    const map = { 'home-screen':0, 'leaderboard-screen':1, 'achievements-screen':2, 'profile-screen':3 };
+    if (map.hasOwnProperty(screenId)) {
+        document.querySelectorAll('.bottom-nav').forEach(nav => {
+            const items = nav.querySelectorAll('.nav-item');
+            if (items[map[screenId]]) items[map[screenId]].classList.add('active');
+        });
+    }
+}
+
+function updateHomeDashboard() {
+    const u = gameState.user;
+    const lvlXpEl = document.getElementById('home-level-xp');
+    const coinsEl = document.getElementById('home-coins');
+    const starsEl = document.getElementById('home-stars');
+    if (lvlXpEl) lvlXpEl.textContent = `Level ${u.level} · XP: ${u.xp} / ${u.xpToNextLevel}`;
+    if (coinsEl) coinsEl.textContent = `${u.coins} Coins`;
+    if (starsEl) starsEl.textContent = `${u.stars} Stars`;
+}
+
+// ===== Quiz Functions =====
+function selectSubject(subject) {
+    const titles = { math:'Mathematics Quiz', science:'Science Quiz', history:'History Quiz', geography:'Geography Quiz', language:'Language Quiz', general:'General Knowledge' };
+    startMission(subject, titles[subject] || 'Quiz');
+}
+
+function startMission(subject, title) {
+    gameState.quiz = {
+        currentQuestion: 0,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        skipped: 0,
+        questions: shuffleArray([...questionsDB[subject] || questionsDB.general]),
+        selectedAnswer: null,
+        answered: false,
+        subject: subject,
+        title: title
+    };
+    document.getElementById('quiz-title').textContent = title;
+    showScreen('quiz-screen');
+    loadQuestion();
+}
+
+function startQuickQuiz() {
+    const subjects = Object.keys(questionsDB);
+    const random = subjects[Math.floor(Math.random() * subjects.length)];
+    startMission(random, 'Quick Quiz');
+}
+
+function loadQuestion() {
+    const quiz = gameState.quiz;
+    const question = quiz.questions[quiz.currentQuestion];
+    const progress = (quiz.currentQuestion / quiz.questions.length) * 100;
+    document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+    document.getElementById('question-counter').textContent = `Question ${quiz.currentQuestion + 1} of ${quiz.questions.length}`;
+    document.getElementById('question-number').textContent = `Question ${quiz.currentQuestion + 1}:`;
+    document.getElementById('question-text').textContent = question.question;
+
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+    const letters = ['A','B','C','D'];
+    question.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[index]}.</span><span class="option-text">${option}</span>`;
+        btn.onclick = () => selectAnswer(index);
+        container.appendChild(btn);
+    });
+
+    quiz.selectedAnswer = null;
+    quiz.answered = false;
+    document.getElementById('next-btn').disabled = true;
+    document.getElementById('feedback-container').classList.remove('show');
+}
+
+function selectAnswer(index) {
+    if (gameState.quiz.answered) return;
+    const quiz = gameState.quiz;
+    const question = quiz.questions[quiz.currentQuestion];
+    quiz.selectedAnswer = index;
+    quiz.answered = true;
+
+    const options = document.querySelectorAll('.option-btn');
+    options.forEach((opt, i) => {
+        opt.classList.add('disabled');
+        if (i === question.correct) opt.classList.add('correct');
+        else if (i === index && i !== question.correct) opt.classList.add('wrong');
+    });
+
+    const feedbackContainer = document.getElementById('feedback-container');
+    const feedbackContent = feedbackContainer.querySelector('.feedback-content');
+    const rewardAnimation = document.getElementById('reward-animation');
+
+    if (index === question.correct) {
+        quiz.correct++;
+        quiz.score += 10;
+        feedbackContent.className = 'feedback-content correct';
+        feedbackContent.innerHTML = `<i class="fas fa-check-circle"></i><span>Correct! +10 Coins</span>`;
+        rewardAnimation.classList.add('animate');
+        playSound('correct');
+    } else {
+        quiz.wrong++;
+        feedbackContent.className = 'feedback-content wrong';
+        feedbackContent.innerHTML = `<i class="fas fa-times-circle"></i><span>Wrong! The answer was ${question.options[question.correct]}</span>`;
+        rewardAnimation.classList.remove('animate');
+        playSound('wrong');
+    }
+
+    feedbackContainer.classList.add('show');
+    document.getElementById('next-btn').disabled = false;
+}
+
+function skipQuestion() {
+    if (gameState.quiz.answered) return;
+    gameState.quiz.skipped++;
+    nextQuestion();
+}
+
+function nextQuestion() {
+    const quiz = gameState.quiz;
+    quiz.currentQuestion++;
+    if (quiz.currentQuestion >= quiz.questions.length) {
+        showResults();
+    } else {
+        loadQuestion();
+    }
+}
+
+function showResults() {
+    const quiz = gameState.quiz;
+    const coinsEarned = quiz.score;
+    const xpEarned = quiz.correct * 20;
+
+    gameState.user.coins += coinsEarned;
+    gameState.user.xp += xpEarned;
+
+    // ===== REAL-TIME MISSION PROGRESS UPDATE =====
+    const subject = quiz.subject;
+    if (gameState.missions.hasOwnProperty(subject)) {
+        const mission = gameState.missions[subject];
+        // Accumulate correct answers (up to total needed)
+        mission.correct = Math.min(mission.total, mission.correct + quiz.correct);
+        // Mark completed if they answered all questions correctly (or reached total)
+        if (mission.correct >= mission.total) {
+            mission.completed = true;
+            showToast(`🎉 ${subject === 'science' ? 'Science Explorer' : 'Algebra Challenge'} Mission Complete!`);
+        }
+    }
+
+    if (gameState.user.xp >= gameState.user.xpToNextLevel) {
+        gameState.user.level++;
+        gameState.user.xp -= gameState.user.xpToNextLevel;
+        gameState.user.xpToNextLevel = Math.floor(gameState.user.xpToNextLevel * 1.5);
+        showToast('Level Up! You are now Level ' + gameState.user.level);
+    }
+
+    document.getElementById('final-score').textContent = quiz.score;
+    document.getElementById('correct-answers').textContent = quiz.correct;
+    document.getElementById('wrong-answers').textContent = quiz.wrong;
+    document.getElementById('skipped-answers').textContent = quiz.skipped;
+    document.getElementById('coins-earned').textContent = `+${coinsEarned} Coins`;
+    document.getElementById('xp-earned').textContent = `+${xpEarned} XP`;
+
+    showScreen('results-screen');
+
+    if (quiz.correct >= quiz.questions.length * 0.8) {
+        createConfetti();
+        playSound('celebration');
+    }
+}
+
+function playAgain() {
+    startMission(gameState.quiz.subject, gameState.quiz.title);
+}
+
+function exitQuiz() {
+    if (confirm('Are you sure you want to exit? Your progress will be lost.')) {
+        showScreen('home-screen');
+    }
+}
+
+// ===== Leaderboard =====
+function populateLeaderboard() {
+    const container = document.getElementById('full-leaderboard');
+    container.innerHTML = '';
+    leaderboardData.slice(3).forEach(player => {
+        const item = document.createElement('div');
+        item.className = `leaderboard-item${player.isUser ? ' highlight' : ''}`;
+        item.innerHTML = `<span class="rank">${player.rank}.</span><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${player.avatar}" alt="${player.name}"><span class="name">${player.name}${player.isUser ? ' (You)' : ''}</span><span class="xp-score">${player.isUser ? gameState.user.xp : player.xp} XP</span>`;
+        container.appendChild(item);
+    });
+    const lbXp = document.getElementById('lb-xp');
+    if (lbXp) lbXp.textContent = gameState.user.xp;
+}
+
+function switchLeaderboard(type) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    populateLeaderboard();
+}
+
+// ===== Achievements =====
+function populateAchievements() {
+    const container = document.getElementById('achievements-grid');
+    container.innerHTML = '';
+    const unlockedCount = achievementsData.filter(a => a.unlocked).length;
+    document.getElementById('achievement-count').textContent = `${unlockedCount}/${achievementsData.length}`;
+    achievementsData.forEach(a => {
+        const card = document.createElement('div');
+        card.className = `achievement-card${!a.unlocked ? ' locked' : ''}`;
+        const colorMap = { gold:'gold', blue:'blue', green:'green', purple:'purple', orange:'orange' };
+        const colorClass = a.unlocked ? (colorMap[a.color] || '') : '';
+        card.innerHTML = `<div class="achievement-icon ${colorClass}"><i class="fas ${a.icon}"></i></div><h4>${a.name}</h4><p>${a.description}</p>${!a.unlocked && a.progress > 0 ? `<div class="progress-bar"><div class="progress-fill" style="width:${a.progress}%"></div></div>` : ''}`;
+        container.appendChild(card);
+    });
+}
+
+// ===== Profile =====
+function updateProfileDisplay() {
+    const u = gameState.user;
+    document.getElementById('profile-name').textContent = u.name;
+    document.getElementById('user-level').textContent = u.level;
+    document.getElementById('user-xp').textContent = u.xp;
+    document.getElementById('total-coins').textContent = `${u.coins} Coins`;
+    document.getElementById('coin-value').textContent = `${u.coins} Coins`;
+    document.getElementById('total-stars').textContent = `${u.stars} Stars`;
+    const xpProgress = (u.xp / u.xpToNextLevel) * 100;
+    document.getElementById('xp-progress').style.width = `${xpProgress}%`;
+    const profileXp = document.getElementById('profile-xp-score');
+    if (profileXp) profileXp.textContent = `${u.xp} XP`;
+    updateCashDisplay();
+}
+
+function updateCashDisplay() {
+    const dollars = (gameState.user.coins / 100).toFixed(2);
+    document.getElementById('cash-value').textContent = "$" + dollars;
+}
+
+let pendingCashOut = 0;
+
+function cashOut() {
+    const coins = gameState.user.coins;
+    if (coins < 100) {
+        showToast("Minimum 100 coins!");
+        return;
+    }
+
+    pendingCashOut = Math.floor(coins / 100);
+    document.getElementById('cashout-text').textContent = `Cash out $${pendingCashOut}?`;
+    document.getElementById('cashout-modal').classList.add('show');
+}
+
+function closeCashModal() {
+    document.getElementById('cashout-modal').classList.remove('show');
+}
+
+function confirmCashOut() {
+    gameState.user.coins -= pendingCashOut * 100;
+    document.getElementById('cashout-text').textContent = `💸 Cashed out $${pendingCashOut}`;
+    updateHomeDashboard();
+    updateProfileDisplay();
+    updateCashDisplay();
+    setTimeout(() => closeCashModal(), 2000);
+}
+
+// ===== Modals =====
+function showNotifications() {
+    const container = document.getElementById('notifications-list');
+    container.innerHTML = '';
+    notificationsData.forEach(n => {
+        const item = document.createElement('div');
+        item.className = 'notification-item';
+        item.innerHTML = `<div class="notification-icon ${n.type}"><i class="fas ${n.type==='reward'?'fa-gift':n.type==='achievement'?'fa-medal':'fa-bell'}"></i></div><div class="notification-content"><h4>${n.title}</h4><p>${n.message}</p><span class="notification-time">${n.time}</span></div>`;
+        container.appendChild(item);
+    });
+    document.getElementById('notifications-modal').classList.add('show');
+}
+
+function showSettings() { document.getElementById('settings-modal').classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function toggleDarkMode() {
+    const isDark = document.getElementById('dark-mode-toggle').checked;
+    document.body.classList.toggle('dark-mode', isDark);
+    gameState.settings.darkMode = isDark;
+    localStorage.setItem('darkMode', isDark);
+}
+function editProfile() { showToast('Profile editing coming soon!'); closeModal('settings-modal'); }
+function showAbout() { 
+    closeModal('settings-modal');
+    document.getElementById('about-modal').classList.add('show');
+}
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        showToast('Logged out successfully');
+        closeModal('settings-modal');
+        showScreen('splash-screen');
+    }
+}
+
+// ===== Utils =====
+function shuffleArray(array) {
+    const a = [...array];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-message').textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function playSound(type) {
+    if (!gameState.settings.sound) return;
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = type === 'correct' ? 880 : type === 'wrong' ? 220 : 660;
+        osc.type = type === 'wrong' ? 'square' : 'sine';
+        gain.gain.value = 0.1;
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.15);
+    } catch(e) {}
+}
+
+function createConfetti() {
+    const container = document.createElement('div');
+    container.className = 'confetti-container';
+    document.body.appendChild(container);
+    const colors = ['#9b59b6','#3498db','#2ecc71','#f39c12','#e74c3c','#f1c40f'];
+    for (let i = 0; i < 50; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDelay = Math.random() * 2 + 's';
+        c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        container.appendChild(c);
+    }
+    setTimeout(() => container.remove(), 5000);
+}
+
+// ===== Init =====
+document.addEventListener('DOMContentLoaded', () => {
+    const savedDark = localStorage.getItem('darkMode') === 'true';
+    if (savedDark) {
+        document.body.classList.add('dark-mode');
+        document.getElementById('dark-mode-toggle').checked = true;
+        gameState.settings.darkMode = true;
+    }
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+    });
+    document.getElementById('sound-toggle')?.addEventListener('change', e => { gameState.settings.sound = e.target.checked; });
+    document.getElementById('music-toggle')?.addEventListener('change', e => { gameState.settings.music = e.target.checked; });
+
+    // Initialize mission UI on load
+    updateMissionUI('science');
+    updateMissionUI('math');
+    updateOverallProgress();
+});
+
+// ===== MOBILE TOUCH FIX =====
+document.addEventListener('touchstart', function(){}, true);
+
+document.addEventListener('keydown', e => {
+    if (gameState.currentScreen === 'quiz-screen' && !gameState.quiz.answered) {
+        const map = {'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+        if (map.hasOwnProperty(e.key.toLowerCase())) selectAnswer(map[e.key.toLowerCase()]);
+    }
+    if (e.key === 'Enter' && gameState.currentScreen === 'quiz-screen' && gameState.quiz.answered) nextQuestion();
+    if (e.key === 'Escape') document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show'));
+});
+</script>
+
+<div id="cashout-modal" class="modal">
+  <div class="modal-content" style="padding:20px;text-align:center;">
+    <h2 id="cashout-text">Cash out $0?</h2>
+    <div style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
+      <button class="btn-secondary" onclick="closeCashModal()">Cancel</button>
+      <button class="btn-primary" onclick="confirmCashOut()">Yes</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
